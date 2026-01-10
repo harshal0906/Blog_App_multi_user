@@ -1,9 +1,13 @@
 const BlogModel = require('../models/blogMModedl.js');
 const fs = require("fs");
+const user = require('../models/userModel.js');
 
 const adminPage = async (req, res) => {
     try {
-        const data = await BlogModel.find({});
+
+        const data = await BlogModel.find({}).populate("author", "name");
+        // console.log(data);
+
         res.render('adminMainPage', { blogs: data });
 
     } catch (error) {
@@ -17,8 +21,9 @@ const addBlogPage = (req, res) => {
 
 const addBlog = async (req, res) => {
     try {
+        const id = req.user.id
         const { path } = req.file;
-        const blogData = new BlogModel({ ...req.body, blogImg: path });
+        const blogData = new BlogModel({ ...req.body, blogImg: path, author: id });
 
         await blogData.save();
         res.redirect('/admin');
@@ -48,7 +53,7 @@ const editBlog = async (req, res) => {
 
         await BlogModel.findByIdAndUpdate(req.params.id, updatedData);
 
-        res.redirect('/admin');
+        res.redirect('/admin/profile');
     } catch (error) {
         console.log(error);
     }
@@ -59,6 +64,15 @@ const deleteBlog = async (req, res) => {
     res.redirect('/admin');
 }
 
+const profile = async (req, res) => {
+    const { id } = req.user;
+    const data = await BlogModel.find({author: req.user.id}).populate("author", "name");
+    const User = await user.findById(id).select("-password");
+    // console.log(data);
+    
+    res.render('profile', { User, blogs: data });
+};
+
 module.exports = {
-    adminPage, addBlogPage, addBlog, editForm, editBlog, deleteBlog
+    adminPage, addBlogPage, addBlog, editForm, editBlog, deleteBlog, profile
 }

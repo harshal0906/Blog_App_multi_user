@@ -1,19 +1,36 @@
 const User = require('../models/userModel');
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken')
 
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        const user = await User.findOne({ email, password });
-
+        const user = await User.findOne({ email });
+        //console.log(user);
         if (!user) {
             return res.render('errorPage');
         }
 
-        res.cookie('user', user._id, {
-            maxAge: 24 * 60 * 60 * 1000,
-            httpOnly: true
-        });
+        const isValid = await bcrypt.compare(password, user.password);
+        // console.log(isValid);
+
+        if (!isValid) {
+            return res.render('errorPage');
+        }
+
+        const token = jwt.sign({
+            userID: user._id,
+            email: user.email
+        }, process.env.JWT_SECRET, {
+            expiresIn: "1h"
+        })
+        // console.log(token);
+
+        res.cookie("token", token, {
+            httpOnly: true,
+            maxAge: 1 * 60 * 60 * 1000
+        })
 
         return res.redirect('/admin');
     } catch (error) {
@@ -22,10 +39,10 @@ const loginUser = async (req, res) => {
     }
 };
 
-const loginPage = (req,res) => {
+const loginPage = (req, res) => {
     res.render('login')
 }
-const signupPage = (req,res) => {
+const signupPage = (req, res) => {
     res.render('signup')
 }
 
@@ -38,12 +55,12 @@ const signup = async (req, res) => {
             return res.render('emaiExist');
         }
 
-        const newUser = new User({
-            name,
-            email,
-            password
-        });
+        const hashedpassword = await bcrypt.hash(password, 10);
+        // console.log(hashedpassword);
 
+        const newUser = await User.create({
+            name, email, password: hashedpassword
+        })
         await newUser.save();
         return res.redirect('/auth/login');
     } catch (error) {

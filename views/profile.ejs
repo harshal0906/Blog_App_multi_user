@@ -1,0 +1,120 @@
+<%- include('partials/head') %>
+
+    <div id="colorlib-page">
+
+        <aside id="colorlib-aside" role="complementary" class="js-fullheight text-center">
+            <h1 id="colorlib-logo"><a href="/">Blogs<span>.</span></a></h1>
+
+            <nav id="colorlib-main-menu" role="navigation">
+                <ul>
+                    <li><a href="/admin">Home</a></li>
+                    <li><a href="/admin/profile">Profile / Your Blogs</a></li>
+                    <li><a href="/admin/addBlog">Add Blog</a></li>
+                    <li><a href="/logout">Log Out</a></li>
+                </ul>
+            </nav>
+
+            <div class="colorlib-footer">
+                <p>
+                    Copyright &copy;
+                    <script>document.write(new Date().getFullYear());</script>
+                    All rights reserved
+                </p>
+
+                <ul>
+                    <li><a href=""><i class="icon-facebook"></i></a></li>
+                    <li><a href=""><i class="icon-twitter"></i></a></li>
+                    <li><a href=""><i class="icon-instagram"></i></a></li>
+                    <li><a href=""><i class="icon-linkedin"></i></a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <div id="colorlib-main">
+            <section class="ftco-section pt-2">
+                <div class="container">
+                    <!-- Title -->
+                    <div class="row justify-content-center mb-4">
+
+                    </div>
+
+                    <nav class="profile-navbar justify-content-between">
+                        <div class="nav-left">
+                            <span class="user-name">
+                                <%- User.name %>
+                            </span>
+                        </div>
+                        <div class="col-md-7 text-center ">
+                            <h4 class="blog-txt">Your Blogs</h4>
+                        </div>
+
+                        <div class="nav-right">
+                            <span class="user-email">
+                                <%- User.email %>
+                            </span>
+                        </div>
+                    </nav>
+
+                    <!-- Blogs -->
+                    <section class="ftco-section pt-2">
+                        <div class="container">
+                            <div class="row justify-content-center mb-2 pb-2">
+                            </div>
+
+                            <div class="row g-4">
+                                <% blogs.map(function(data){ %>
+                                    <div class="col-md-4">
+                                        <div class="blog-card">
+
+                                            <div class="blog-img">
+                                                <img src="/<%= data.blogImg %>" alt="blog image">
+                                            </div>
+
+                                            <div class="blog-content">
+                                                <span class="badge bg-success text-white mb-2">
+                                                    <%= data.author.name %>
+                                                </span>
+
+                                                <h5 class="blog-title">
+                                                    <%= data.title %>
+                                                </h5>
+
+                                                <p class="blog-desc">
+                                                    <%= data.description.substring(0, 110) %>...
+                                                </p>
+
+                                                <div class="d-flex justify-content-between mt-3">
+                                                    <a href="/admin/editBlog/<%= data._id %>"
+                                                        class="btn btn-sm btn-outline-primary">
+                                                        Edit
+                                                    </a>
+
+                                                    <button class="btn btn-sm btn-outline-danger"
+                                                        onclick="confirmDelete('<%= data._id %>')">
+                                                        Delete
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <% }) %>
+
+                                        <% if (blogs.length===0) { %>
+                                            <div class="text-center w-100 mt-5">
+                                                <h5>No blogs added yet 😕</h5>
+                                                <p class="text-muted">Start by adding your first blog</p>
+                                            </div>
+                                            <% } %>
+
+                            </div>
+
+
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <%- include('partials/scripts') %>

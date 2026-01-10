@@ -10,6 +10,7 @@ const adminRouter = require('./routes/adminRoute.js');
 const clintRouter = require('./routes/clintRoute.js');
 const authRouter = require('./routes/authRoute.js');
 const fs = require("fs");
+const authMiddleware = require('./middleware/auth.js');
 connectDB();
 
 app.set('view engine', 'ejs');
@@ -26,12 +27,12 @@ app.set("views", path.join(__dirname, "views"));
 app.use(cookieParser());
 
 
-app.use('/admin', adminRouter);
+app.use('/admin',authMiddleware, adminRouter);
 app.use('/', clintRouter);
 app.use('/auth', authRouter);
 
 app.get('/logout', (req, res) => {
-  res.clearCookie('user');
+  res.clearCookie('token');
   res.redirect("/");
 })
 

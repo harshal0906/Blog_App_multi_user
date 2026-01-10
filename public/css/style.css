@@ -12524,3 +12524,73 @@ input[type="file"]::-webkit-file-upload-button {
 input[type="file"]::-webkit-file-upload-button:hover {
   background: #ff5252;
 }
+
+.profile-navbar {
+  width: 100%;
+  height: 60px;
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  border-bottom: 1px solid #ddd;
+}
+
+.user-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000;
+}
+
+.user-email {
+  font-size: 15px;
+  color: #555;
+}
+
+.blog-txt {
+  font-weight: 700;
+  /* border-bottom: 1px solid black; */
+}
+
+.blog-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
+}
+
+.blog-img {
+  height: 200px;
+  overflow: hidden;
+}
+
+.blog-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s ease;
+}
+
+.blog-card:hover img {
+  transform: scale(1.1);
+}
+
+.blog-content {
+  padding: 18px;
+}
+
+.blog-title {
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.blog-desc {
+  font-size: 14px;
+  color: #555;
+}
